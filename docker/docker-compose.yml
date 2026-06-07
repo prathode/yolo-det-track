@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  amr-perception:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: amr-perception
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - ./models:/models
+      - ./videos:/data/videos
+      - ./mlruns:/mlruns
+      - ./results:/data/results
+      - ./datasets:/data/datasets
+    ports:
+      - "5000:5000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    command: sleep infinity
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: amr-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlflow
+    environment:
+      - BACKEND_STORE_URI=file:///mlflow
+      - ARTIFACT_ROOT=/mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri file:///mlflow
+      --default-artifact-root /mlflow
+    restart: unless-stopped

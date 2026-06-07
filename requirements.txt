@@ -1,0 +1,28 @@
+# Deep Learning & Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+ultralytics>=8.1.0
+
+# Tracking & Visualization (Python 3.13 compatible)
+supervision>=0.20.0
+
+# Experiment Tracking
+mlflow>=2.8.0
+
+# Data Processing
+numpy>=1.26.0
+pandas>=2.1.0
+pyyaml>=6.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Evaluation
+py-motmetrics>=1.2.0
+
+# Utilities
+tqdm>=4.65.0
+requests>=2.31.0
+python-dotenv>=1.0.0

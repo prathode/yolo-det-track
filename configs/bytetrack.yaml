@@ -1,0 +1,24 @@
+# # ByteTrack Configuration for Ultralytics YOLOv8
+# # Reference: https://docs.ultralytics.com/modes/track/
+
+# tracker_type: bytetrack
+# track_high_thresh: 0.6          # High confidence threshold for track association
+# track_low_thresh: 0.1           # Low confidence threshold for detection association
+# new_track_thresh: 0.7           # Threshold to create new track
+# track_buffer: 30                # Frames buffer for unmatched tracks
+# match_thresh: 0.8               # IoU threshold for track-detection matching
+# aspect_ratio_th: 3.0            # Aspect ratio threshold for track validation
+# min_box_area: 10                # Minimum bounding box area
+# object_permanence: false        # Whether to track objects that go out of frame
+
+
+tracker_type: bytetrack
+
+track_high_thresh: 0.6
+track_low_thresh: 0.1
+new_track_thresh: 0.7
+
+track_buffer: 30
+match_thresh: 0.8
+
+fuse_score: True
